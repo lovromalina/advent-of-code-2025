@@ -1,0 +1,29 @@
+
+import sys
+
+input_num = sys.stdin.read().splitlines()
+count = {}
+
+for num in input_num:
+    count[num] = count.get(num, 0) + 1
+    
+sorted_list = [k for k, v in sorted(count.items(), key=lambda item: item[1], reverse=True)]
+
+res_MC = 1
+res_LC = 1
+
+for i in range(0, 3):
+    res_MC *= int(sorted_list[i])
+    print(res_MC, int(sorted_list[i]))
+    
+print("---------------")
+    
+for i in range(len(sorted_list)-1, len(sorted_list)-4, -1):
+    res_LC *= int(sorted_list[i])
+    print(res_LC, int(sorted_list[i]))
+    
+print("-----------------")
+
+print(sorted_list)
+print(res_MC)
+print(res_LC)
