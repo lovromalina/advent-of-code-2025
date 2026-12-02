@@ -1,0 +1,47 @@
+
+#include <stdio.h>
+
+int main()
+{
+    char next_step;
+    int nex_step_int;
+    int distance = 0;
+    int current_step_int = 1;
+    
+    while(scanf("%c", &next_step) ==1){
+        switch(next_step){
+            case 'r':
+                nex_step_int = 1;
+                break;
+            case 'o':
+                nex_step_int = 2;
+                break;
+            case 'y':
+                nex_step_int = 3;
+                break;
+            case 'g':
+                nex_step_int = 4;
+                break;
+            case 'b':
+                nex_step_int = 5;
+                break;
+            case 'v':
+                nex_step_int = 6;
+                break;
+        }
+        if(current_step_int == nex_step_int){
+            distance += 6;
+        }else if(current_step_int < nex_step_int){
+            distance += nex_step_int - current_step_int;
+            current_step_int = nex_step_int;
+        }else{
+            distance += 6 - current_step_int + nex_step_int;
+            current_step_int = nex_step_int;
+        }
+        //printf("Current distance is: %d, \ncurrent_step_int: %d\n", distance, current_step_int);
+    }
+    
+    printf("%d", distance);
+
+    return 0;
+}
